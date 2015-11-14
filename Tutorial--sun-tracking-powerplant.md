@@ -35,7 +35,7 @@ Open the area sketch for editing and drag stuff around. The arrays should adapt 
 The number of items should remain the same; the step should adapt to precisely fit 5 and 6 steps into the length of the edge. That's the behavior of SpanN mode.
 
 ## 1.3. Combine 2 linear arrays into a 2d array
-Select LinearArray001, then LinearArray (order matters), and invoke Apply command. You may have been puzzled by the lack of result, you may need to zoom out to see it. 
+Select LinearArray001, then LinearArray (order matters), and invoke Apply command. You may have been puzzled by the result. You may need to zoom out to see it. 
 [[solar_plant_tutorial/01_03_01_matrixoff.png]]
 
 The matrix arrangement was created, but where!? To answer why, I need to explain, what Apply does.
