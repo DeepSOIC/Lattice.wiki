@@ -45,5 +45,19 @@ vector_in_global = Translate(Rotate(vector_in_local))
 vector_in_global = Translation\*Rotation\*vector_in_local
 
 # Placement marker
+To show placements in 3d view, Lattice workbench uses placement markers. 
+
+You may have guessed, coordinate system can be used as a natural marker. Yes it can, but there are a few bad things about it: the model is heavy on faces, if thick arrows are used; it is not easy to remember the axes by their colors; it can be hard to figure out the orientation without rotating the view. So, a different shape was chosen for placement marker.
+
+[[introducing-paperplane-marker.png]]
+
+The default marker is shown on the picture above. The marker is a small non-manifold shell looking like a toy plane folded from a sheet of paper. The plane is oriented along X axis. Z axis is upwards, Y axis is to the left (from the point of view of plane's pilot). The origin is at the center vertex of the tail of the plane. Wing faces are on XY plane; fuselage face is XZ plane.
+
+Such a marker solves all the problems listed above: just three faces, easy to remember axes directions, relatively easy to catch the orientation by looking at it. The faces on standard XY and XZ planes are useful for attachment of sketches.
+
+This is merely the default marker. There is a property that allows one to choose marker from a few built-in ones; any shape in the document can be made to be a marker.
+
+So, the marker shows local coordinate system inside the placement. The transform is - moving the marker from the origin to where it is displayed. It is recommended to drop a dummy zero placement to always show the origin, because it is a global reference point for all markers.
+
 # Chaining placements, inverse placement
 # Applying a placement
