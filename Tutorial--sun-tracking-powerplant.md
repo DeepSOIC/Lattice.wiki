@@ -23,7 +23,7 @@ That's not what we are after. You might notice, that the edge defines the step o
 So, select the newly created array, and in Combo View, in Properties, on Data tab, set 'Mode' property to 'SpanN', and 'Driven Property' to 'Span'. Looks much better now:
 [[solar_plant_tutorial/01_02_02_spanarray.png]]
 
-We are not yet ready to to have orientations, so we need to get rid of any orientation in the placements, as they will only complicate matters. Note that the markers are pointing to the left, against our global X axis. This is because by default, linear array items ate oriented along array axis. This can be changed by modifying 'Orient Mode' property. Set it to None, so that we don't have any rotation components in the placements. After changing that, the markers should be oriented along global X axis, and the result will look like this:
+We are not yet ready to to have orientations, so we need to get rid of any orientation in the placements, as they will only complicate matters. Note that the markers are pointing to the left, against our global X axis. This is because by default, linear array items are oriented along array axis. This can be changed by modifying 'Orient Mode' property. Set it to None, so that we don't have any rotation components in the placements. After changing that, the markers should be oriented along global X axis, and the result will look like this:
 [[solar_plant_tutorial/01_02_03_noneorient.png]]
 
 Now, repeat the above steps for another edge of the Area sketch. Modify the number of occurrences to 6 ('Number Linear' property). The result should look like this:
@@ -33,3 +33,25 @@ Now, repeat the above steps for another edge of the Area sketch. Modify the numb
 Open the area sketch for editing and drag stuff around. The arrays should adapt to changes to sketch, because parametric links to edges were established at creation time, when I asked you to select an edge of the sketch before invoking LinearArray tool.
 
 The number of items should remain the same; the step should adapt to precisely fit 5 and 6 steps into the length of the edge. That's the behavior of SpanN mode.
+
+## 1.3. Combine 2 linear arrays into a 2d array
+Select LinearArray001, then LinearArray (order matters), and invoke Apply command. You may have been puzzled by the lack of result, you may need to zoom out to see it. 
+[[solar_plant_tutorial/01_03_01_matrixoff.png]]
+
+The matrix arrangement was created, but where!? To answer why, I need to explain, what Apply does.
+
+'Apply' tool populates placements that were selected SECOND with what was selected FIRST. Because both our arrays are translated to lie on the area, so each placement in the matrix ends up having been translated twice! That's why the matrix ended up somewhere in the galaxy far far away.
+
+It may become more clear if I write the math expression:<br>
+element_of_matrix = element_from_array_selected_second * element_from_array_selected_first<br>
+(where elements are all placements, that only have translation parts)
+
+To help with such situations, there is a special property called 'Keep Base First Item Pos'. When set to true, it treats the array being populated as if it is referenced from the first element of the array, rather than from the global origin.
+
+So set the 'Keep Base First Item Pos' property to true, and observe the result, which is now better, but still not what we want.
+[[solar_plant_tutorial/01_03_02_matrixstilloff.png]]
+
+Why is it still off? Because the first item of LinearArray is not where the arrays meet! You may be wondering, how does one know, which element is the first? The easiest way to figure out is to select faces of the markers and observe face numbers in status bar. The marker that has the first three faces is the first placement.
+
+So we are screwed. However, if you explore the other array, you'll notice that its first element is in the corner where the arrays meet - that's what we want! So, delete the matrix, and make the new one, by selecting LinearArray, then LinearArray001, and invoking Apply. Now, after setting 'Keep Base First Item Pos' property to true, you should (finally!) get the matrix arrangement covering the area outlined by sketch. Phew!
+[[solar_plant_tutorial/01_03_03_matrixcorrect.png]]
