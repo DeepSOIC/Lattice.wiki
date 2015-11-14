@@ -31,6 +31,10 @@ repository: https://github.com/DeepSOIC/Lattice
 
 Installation: download zip, unpack the contents into a "Lattice" folder created in \Path\to\FreeCAD\Mod, restart FreeCAD
 
+Lattice WB requires FreeCAD no less than v0.16.5155 (only available as development snapshots at the moment of writing). In earlier FreeCADs, dropdown toolbar buttons are not going to work, making many useful commands unavailable (and possibly, total inability to load the workbench). That may be fixed at some point in future.
+
+The workbench is OS independent, it should work on any system FreeCAD can be run on. If you find that it doesn't - that is a bug. Please make an issue.
+
 # Status
 While the workbench is already quite powerful, it is in early development: I make breaking changes quite often. So please, use with caution.
 
