@@ -1,3 +1,5 @@
+[[solar_plant_tutorial/goal.png]]
+
 This tutorial covers a large number of lattice workbench tools. After going through the tutorial, you should learn, how to generate 2d arrays using 1d arrays, how to align a placement to a center of a face, how to populate arrays with shapes, how to use projection tool, and how to undo translational part of a placement.
 
 It is assumed that you know, what a placement is, and that you are familiar with PartDesign workbench and general modeling in FreeCAD.
