@@ -55,3 +55,11 @@ Why is it still off? Because the first item of LinearArray is not where the arra
 
 So we are screwed. However, if you explore the other array, you'll notice that its first element is in the corner where the arrays meet - that's what we want! So, delete the matrix, and make the new one, by selecting LinearArray, then LinearArray001, and invoking Apply. Now, after setting 'Keep Base First Item Pos' property to true, you should (finally!) get the matrix arrangement covering the area outlined by sketch. Phew!
 [[solar_plant_tutorial/01_03_03_matrixcorrect.png]]
+
+### Alternative solution
+I will leave this as a quick note with no explanation. The idea is to reverse the ordering of items in the array:
+
+1. Delete the matrix<br>
+2. Select at least to elements from the problematic array, and apply ArrayFilter to it in 'specific items' mode.<br>
+3. In 'items' property of the filter, replace the existing string with "::-1" (without quotes). Now the array is reversed, and its first item is where the arrays meet, so<br>
+4. make the matrix again
