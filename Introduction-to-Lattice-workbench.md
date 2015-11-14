@@ -28,7 +28,7 @@ It is convenient to read such expressions back-to-front to simplify understandin
 
 ## Order of application matters
 
-Note that the multiplication operator here cannot be rearranged like with numbers. It is not allowed to mix the terms order in the equation (2). Just remember that Translation*Rotation*original_object actually means Translate(Rotate(original_object)). 
+Note that the product in the above equation cannot be rearranged like product of numbers. It is not allowed to mix the terms order in the equation (2). Just remember that Translation*Rotation*original_object actually means Translate(Rotate(original_object)). 
 
 (1) Not always so; this is the situation in Part workbench. PartDesign handles placement differently, Draft Clone also doesn't really obey this rule.
 (2) Translations actually can be mixed: Translation1\*Translation2\*Rotation is the same as Translation2\*Translation1\*Rotation, but is not the same as Translation1\*Rotation\*Translation2.
