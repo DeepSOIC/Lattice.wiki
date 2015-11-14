@@ -63,3 +63,45 @@ I will leave this as a quick note with no explanation. The idea is to reverse th
 2. Select at least to elements from the problematic array, and apply ArrayFilter to it in 'specific items' mode.<br>
 3. In 'items' property of the filter, replace the existing string with "::-1" (without quotes). Now the array is reversed, and its first item is where the arrays meet, so<br>
 4. make the matrix again
+
+# 2. Placing target linked to the tower
+To aim our mirrors, we need to know where the target is, so let's define it.
+
+Requirements to our target are the following:<br>
+* it must lie at the center of absorber pocket opening<br>
+* it must be a sphere, or a point (both will be usable for placement projection tool)<br>
+* it must be a stand-alone object. It can't be a part of the tower. <br>
+* it must follow the tower if its dimensions or placement are modified.
+
+The general idea is to extract the frame face, put a placement at its center of mass, and then populate that placement with a sphere.
+
+## 2.1. Extract a frame face
+The easiest way to extract that face is to use Draft Facebinder. But it's a Lattice tutorial, so we'll use the Lattice way of doing it.
+
+First, select the tower and Downgrade it to Daces (not Draft Downgrade, but Lattice Downgrade - the parametric one). 
+
+It may look like nothing has changed - the tower looks exactly as it did before, and is still in one piece. However, its internal structure has changed - the tower used to be a single solid, and now it is a compound of disconnected faces (still packed into one object). 
+
+That can be verified by selecting the tower and invoking the Lattice Inspect tool. It should show the following:
+[[solar_plant_tutorial/02_01_01_compoundoffaces.png]]
+
+We need just one face. How do we get that face? Let's explode the compound to get every face as a separate object. Select the downgraded tower, and invoke Explode compound command. Now, you should be able to delete individual faces. Delete all but the one we need. You should get this:<br>
+[[solar_plant_tutorial/02_01_02_compoundoffaces.png]]<br>
+That face is still parametrically linked to the original tower. 
+
+## 2.2. Placing a sphere at the center of mass of the face
+Now, let's put a placement at the center of mass of the face. Select the face, and invoke Single Placement: linked to shape command. You should notice a tiny marker dropped onto the ground, just where the origin.
+[[solar_plant_tutorial/02_02_01_onground.png]]<br>
+But that's not what we want. That placement is linked to Placement property of the face, which is zero. If you try moving the face by editing its placement, you should observe the marker move as well. We want the placement to be translated to face's center of mass.
+
+To align the placement to the center of mass, in placement's properties, change 'Translate Mode' property to 'child.CenterOfMass'. The placement should now follow the center of mass of the face. Easy!
+[[solar_plant_tutorial/02_02_02_oncenter.png]]
+
+You may be wondering, why is the marker of that placement so tiny? Well, it's sort of a bug. Size of markers is usually determined by the size of the array, but for single placements, the size defaults to 1 mm. You can change marker size by editing 'Marker size' property. A value of 10 mm was good for my model.
+[[solar_plant_tutorial/02_02_03_enlargemarker.png]]
+
+So we have our placement aligned to the center of mass. All that's left to do is to place a sphere there! Go to Part workbench, and drop a sphere primitive (leave it centered at the origin). Select it, then the placement, and invoke Apply command. Done!
+[[solar_plant_tutorial/02_02_04_sphere.png]]
+
+
+
