@@ -29,3 +29,7 @@ We are not yet ready to to have orientations, so we need to get rid of any orien
 Now, repeat the above steps for another edge of the Area sketch. Modify the number of occurrences to 6 ('Number Linear' property). The result should look like this:
 [[solar_plant_tutorial/01_02_04_secondarray.png]]
 
+### Let's have some fun! 
+Open the area sketch for editing and drag stuff around. The arrays should adapt to changes to sketch, because parametric links to edges were established at creation time, when I asked you to select an edge if the sketch before invoking LinearArray tool.
+
+The number of items should remain the same; the step should adapt to precisely fit 5 and 6 steps into the length of the edge. That's the behavior of SpanN mode.
