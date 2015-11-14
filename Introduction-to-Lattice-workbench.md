@@ -36,6 +36,8 @@ Note that the product in the above equation cannot be rearranged like product of
 ## Placement defines local coordinate system
 Applying placement to an object is equivalent to reconstructing the object in local coordinate system. Location of the origin of that local coordinate system is the Translation part of Placement, and the way axes directions change is described by Rotation part of placement.
 
+[[placement_local_axes.svg]]
+
 A vector (a point) in local coordinate system and the same vector (point) in global coordinate system  are written by the same equations:
 
 vector_in_global = Translate(Rotate(vector_in_local))
