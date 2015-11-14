@@ -7,7 +7,24 @@ In FreeCAD, most objects have a Placement property. This property is changed whe
 
 Placement property sets the extra transformation applied to the object compared to what was yielded by the operation that made the object (1). Placement of zero doesn't mean that the actual object is at the origin (centered, or started, or whatever) - it can still be anywhere. Placement is additional transformation.
 
+Since placement is a transformation, it is convenient to write it as a mathematical transformation function:
+
+placed_object = Placement(original_object)
+
+As was noted before, a placement is a combination of translation and rotation. In FreeCAD, translation is applied after orientation, like so:
+
+placed_object = Translate(Rotate(original_object))
+
+To avoid writing tons of parenthesis, matematicians often use the notion of operators and products, so the above equation is written as:
+
+placed_object = Translation*Rotation*original_object
+
+It is convenient to read such expressions back-to-front to simplify understanding them: original_object is first rotated, then translated, which yields the placed object.
+
+Note that the multiplication operator here cannot be rearranged like with numbers. It is not allowed to mix the terms order in the equation (2). Just remember that Translation*Rotation*original_object actually means Translate(Rotate(original_object)). 
+
 (1) Not always so; this is the situation in Part workbench. PartDesign handles placement differently, Draft Clone also doesn't really obey this rule.
+(2) Translations actually can be mixed: Translation1*Translation2*Rotation is the same as Translation2*Translation1*Rotation, but is not the same as Translation1*Rotation*Translation2.
 # Placement marker
 # Chaining placements, inverse placement
 # Applying a placement
