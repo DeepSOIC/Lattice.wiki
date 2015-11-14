@@ -32,6 +32,16 @@ Note that the product in the above equation cannot be rearranged like product of
 
 (1) Not always so; this is the situation in Part workbench. PartDesign handles placement differently, Draft Clone also doesn't really obey this rule.
 (2) Translations actually can be mixed: Translation1\*Translation2\*Rotation is the same as Translation2\*Translation1\*Rotation, but is not the same as Translation1\*Rotation\*Translation2.
+
+## Placement defines local coordinate system
+Applying placement to an object is equivalent to reconstructing the object in local coordinate system. Location of the origin of that local coordinate system is the Translation part of Placement, and the way axes directions change is described by Rotation part of placement.
+
+A vector (a point) in local coordinate system and the same vector (point) in global coordinate system  are written by the same equations:
+
+vector_in_global = Translate(Rotate(vector_in_local))
+
+vector_in_global = Translation\*Rotation\*vector_in_local
+
 # Placement marker
 # Chaining placements, inverse placement
 # Applying a placement
