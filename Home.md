@@ -1,0 +1,37 @@
+Welcome to the Lattice Workbench wiki!
+
+# What is Lattice workbench
+Lattice Workbench is a plug-in module for FreeCAD.
+
+The workbench purpose is working with placements and arrays of placements. It is a sort of assembly workbench, but with emphasis on arrays. There are no constraints and relations, there are just arrays of placements that can be generated, combined, transformed, superimposed and applied. 
+
+Ever wondered how to create a protractor with FreeCAD? That's the aim of the workbench (including tick labeling). Also, exploded assemblies can be made with the workbench.
+
+Additionally, the workbench features a few general-purpose tools, such as parametric downgrade, bounding boxes, shape info tool, and tools for working with compounds.
+
+One of the big design goals of the workbench is being as parametric as possible.
+
+# Highlights
+Let's have a glance over the most important capabilities that the workbench adds to FreeCAD:
+
+* Re-use arrays as many times as you need. Unlike Draft array, which directly generates the array of shapes, lattice array tools generate arrays of placements. These can later be populated with shapes, as many times as necessary, without having to set up another array.
+
+* Elements of array can be different. Unlike Draft Arrays, which always generate a set of equal shapes, Lattice arrays can be used to arrange a set of different shapes. Pack the shapes to be arranged into a Compound, and use Lattice Compose feature to arrange them.
+
+* Arrays of placements can be combined, inverted, generated from existing shape arrangements, made from individual placements, projected onto shapes, filtered, etc. This allows to produce complex arrangements without scripting.
+
+* single placements can be used for primitive assembling of parts.
+
+* linear arrays and polar arrays can have their axes linked to edges of shapes
+
+* parametric explode commands allow extraction of specific elements of arrays, without losing parametric relation to the original. 
+
+# Download/install
+repository: https://github.com/DeepSOIC/Lattice
+
+Installation: download zip, unpack the contents into a "Lattice" folder created in \Path\to\FreeCAD\Mod, restart FreeCAD
+
+# Status
+While the workbench is already quite powerful, it is in early development: I make breaking changes quite often. So please, use with caution.
+
+
