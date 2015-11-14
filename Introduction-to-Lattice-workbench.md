@@ -1,15 +1,20 @@
 # What is placement
-Placement is a transform of movement and reorientation.
+Placement describes how a solid object can be moved in free air.
+## Placement is translation and reorientation.
 
-Translation (aka position) is lateral translation of an object without changing its orientation. Rotation (aka orientation) is rotation of the object as a solid. Placement is the combination of two.
+Translation (aka position, aka movement) is lateral translation of an object without changing its orientation. Rotation (aka orientation) is rotation of the object as a solid. Placement is the combination of two.
 
 In FreeCAD, most objects have a Placement property. This property is changed when the object is moved around. In Edit->Placement, Edit->Alignment, Draft Move, and other commands that move objects do that by altering Placement properties of objects.
+
+## Placement is a transformation
 
 Placement property sets the extra transformation applied to the object compared to what was yielded by the operation that made the object (1). Placement of zero doesn't mean that the actual object is at the origin (centered, or started, or whatever) - it can still be anywhere. Placement is additional transformation.
 
 Since placement is a transformation, it is convenient to write it as a mathematical transformation function:
 
 placed_object = Placement(original_object)
+
+## Translation is applied after rotation
 
 As was noted before, a placement is a combination of translation and rotation. In FreeCAD, translation is applied after orientation, like so:
 
@@ -20,6 +25,8 @@ To avoid writing tons of parenthesis, matematicians often use the notion of oper
 placed_object = Translation\*Rotation\*original_object
 
 It is convenient to read such expressions back-to-front to simplify understanding them: original_object is first rotated, then translated, which yields the placed object.
+
+## Order of application matters
 
 Note that the multiplication operator here cannot be rearranged like with numbers. It is not allowed to mix the terms order in the equation (2). Just remember that Translation*Rotation*original_object actually means Translate(Rotate(original_object)). 
 
