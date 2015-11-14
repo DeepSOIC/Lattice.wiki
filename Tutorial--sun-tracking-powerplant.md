@@ -30,6 +30,6 @@ Now, repeat the above steps for another edge of the Area sketch. Modify the numb
 [[solar_plant_tutorial/01_02_04_secondarray.png]]
 
 ### Let's have some fun! 
-Open the area sketch for editing and drag stuff around. The arrays should adapt to changes to sketch, because parametric links to edges were established at creation time, when I asked you to select an edge if the sketch before invoking LinearArray tool.
+Open the area sketch for editing and drag stuff around. The arrays should adapt to changes to sketch, because parametric links to edges were established at creation time, when I asked you to select an edge of the sketch before invoking LinearArray tool.
 
 The number of items should remain the same; the step should adapt to precisely fit 5 and 6 steps into the length of the edge. That's the behavior of SpanN mode.
