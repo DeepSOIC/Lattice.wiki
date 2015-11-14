@@ -18,12 +18,14 @@ Make a sketch on XY plane, draw a rectangle, close the sketch. There is no need 
 Select the bottom edge of the area sketch, and invoke Lattice LinearArray command. You should get this:
 [[solar_plant_tutorial/01_02_01_steparray.png]]
 
-That's not what we are after. So, select the newly created array, and in Combo View, in Properties, on Data tab, set 'Mode' property to SpanN, and 'Driven Property' to Span. Looks much better now:
+That's not what we are after. You might notice, that the edge defines the step of the array. That's because the array is in 'StepN' mode by default, which means it is driven by step distance and number of occurrences.
+
+So, select the newly created array, and in Combo View, in Properties, on Data tab, set 'Mode' property to 'SpanN', and 'Driven Property' to 'Span'. Looks much better now:
 [[solar_plant_tutorial/01_02_02_spanarray.png]]
 
 We are not yet ready to to have orientations, so we need to get rid of any orientation in the placements, as they will only complicate matters. Note that the markers are pointing to the left, against our global X axis. This is because by default, linear array items ate oriented along array axis. This can be changed by modifying 'Orient Mode' property. Set it to None, so that we don't have any rotation components in the placements. After changing that, the markers should be oriented along global X axis, and the result will look like this:
 [[solar_plant_tutorial/01_02_03_noneorient.png]]
 
-Now, repeat the above steps for another edge of the Area sketch. The result should look like this:
+Now, repeat the above steps for another edge of the Area sketch. Modify the number of occurrences to 6 ('Number Linear' property). The result should look like this:
 [[solar_plant_tutorial/01_02_04_secondarray.png]]
 
