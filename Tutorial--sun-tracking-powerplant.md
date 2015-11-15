@@ -12,7 +12,8 @@ First up, let's make the tower with light absorber target on top of it. Please m
 ## 1.1. Define area.
 First, outline the area where the array needs to be made.
 Make a sketch on XY plane, draw a rectangle, close the sketch. There is no need to constrain the sketch, it can be left as-drawn.
-[[solar_plant_tutorial/01_01_area.png]]
+[[solar_plant_tutorial/01_01_area.png]]<br>
+!IMPORTANT! Draw the sketch by clicking the corners as shown on the picture. If you do it differently, matrix making step will behave a little different to the tutorial.
 
 ## 1.2. Generate two linear arrays along the edges of area
 Select the bottom edge of the area sketch, and invoke Lattice LinearArray command. You should get this:
