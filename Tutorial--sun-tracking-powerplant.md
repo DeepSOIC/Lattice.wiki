@@ -133,7 +133,7 @@ Raise the placement above the tower by editing its Z coordinate. Then, switch  o
 Name the placement "Plm-Sunlight".
 
 ### 3.2.2. Aiming the matrix at the sun
-Let's now construct a reversed placement, that points at the Sun, not away from the sun like "Plm-Sunlight" does. For that, add a new custom placement, set its orientation to be rotated 180 degrees around Z axis. Leave it at the origin. Name the new placement "Plm-XReverser".
+Let's now construct a reversed placement, that points to the Sun, not away from the sun like "Plm-Sunlight" does. For that, add a new custom placement, set its orientation to be rotated 180 degrees around Z axis. Leave it at the origin. Name the new placement "Plm-XReverser".
 
 Now, populate Plm-Sunlight with the reverser placement (use Apply command). Now you should have effectively reversed Plm-Sunlight. Unhide PlmSunlight to verify. You should get this:<br>
 [[solar_plant_tutorial/03_02_02_01_pointtosun.png]]<br>
