@@ -180,7 +180,11 @@ So, time to draw a model of a mirror. The requirement is that mirror surface is 
 [[solar_plant_tutorial/05_01_01_mirrormodel.png]]
 
 And all that's left is to populate the array made in step 8 with mirror shape. Our powerplant is done!
-[[solar_plant_tutorial/05_01_02_plant.png]]
+[[solar_plant_tutorial/05_01_02_underground.png]]
+But wait! Our mirrors are partially underground!! We don't want to dig a pit below each mirror when building the powerplant, right? 
+
+What we need to do is raising the mirrors. But if we just raise the mirrors, they will come out of alignment. So, we should raise our original matrix, which is the base of all our alignment work. Doing that is super-easy: dig out the "Apply-MirrorMatrixPositions", and in its placement property, change Z. Sit back and watch, how our mirrors raise and realign!
+[[solar_plant_tutorial/05_01_03_raised.png]]
 
 # 5.2. Rays
 Basically, we have already constructed the rays in section 4, when making orientations for mirrors. It is just that the lines were way too short. Let's repeat steps 1-3 from section 4, but now make the line longer. For my model, I used a 100mm-long line. Apply some colors, and you should have arrived to what looks very much like the picture at the very beginning of the tutorial!
