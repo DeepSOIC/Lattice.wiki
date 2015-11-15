@@ -146,4 +146,42 @@ There is no direct command to just get rig of translation, but Inverse feature c
 
 Now, populate the matrix (which is hidden - dig out the matrix that has no orientations) with the placement we just made. You should get this (if you hide "Project-aimAtTarget"):
 [[solar_plant_tutorial/03_02_02_03_oriented.png]]<br>
+Name this array "Apply-MatrixAimAtSun"
+
+# 4. Constructing mirror directions.
+We had constructed two matrices: one pointing to the Sun, and one point to the target on top of the tower. Now we are going to combine these two matrices to obtain mirror orientations.
+
+Given incoming and reflected directions, what is the direction of the mirror? The mirror's normal should bisect the angle formed by the rays, as dictated by law of reflection. There is no direct command to do that in Lattice workbench (although placement averaging mode of Compose feature is rather close to what we are after...).
+
+We have already learned that we can align to center of mass of objects. And if we construct two rays as lines, their center of mass happens to lie on bisect line, which is just what we need.
+
+I will not bore you with each and every step, let's go forward a bit quicker.<br>
+1. Make a short Part Line along X direction, starting from origin. 3 mm was good for my model. The length should be less than distance between matrix elements, to ensure projection feature to be created later correctly finds the respective center of mass.<br>
+2. Populate matrix aimed at target ("Project-aimAtTarget") with the line.<br>
+3. Populate matrix aimed at the Sun ("Apply-MatrixAimAtSun") with the line.<br>
+4. Part Fuse the two arrays of lines, to connect the V-shapes that were just formed.<br>
+5. Create a lattice array from the fusion. Use ArrayFromShape command. Modify 'Translate Mode' property to 'child.centerOfMass'.<br>
+6. Make Part Vertex a the origin<br>
+7. Populate the array made at step 5 with the Vertex. We have constructed centers of masses of rays.<br>
+At this point, you should have got this:
+[[solar_plant_tutorial/04_01_oriented.png]]<br>
+8. Dig out the un-oriented matrix "Apply-MirrorMatrixPositions", and aim the placement with Project feature at the centers of masses of V-shapes, just like was done in section '3.2.2. Aiming the matrix at the sun'.<br>
+You should have got this:<br>
+[[solar_plant_tutorial/04_02_mirrororients.png]]<br>
+This is our final array to be populated with the actual mirrors.
+
+# 5. Finishing steps.
+# 5.1. Mirrors
+So, time to draw a model of a mirror. The requirement is that mirror surface is centered at the origin, and its normal coincides with global X axis. I did it by revolving a sketch drawn on XZ plane around X axis.
+[[solar_plant_tutorial/05_01_01_mirrormodel.png]]
+
+And all that's left is to populate the array made in step 8 with mirror shape. Our powerplant is done!
+[[solar_plant_tutorial/05_01_02_plant.png]]
+
+# 5.2. Rays
+Basically, we have already constructed the rays in section 4, when making orientations for mirrors. It is just that the lines were way too short. Let's repeat steps 1-3 from section 4, but now make the line longer. For my model, I used a 100mm-long line. Apply some colors, and you should have arrived to what looks very much like the picture at the very beginning of the tutorial!
+
+[[solar_plant_tutorial/goal.png]]
+
+I hope you have caught some of the concepts behind Lattice workbench. This tutorial is quite long, yet it didn't cover all the tools of Lattice workbench.
 
