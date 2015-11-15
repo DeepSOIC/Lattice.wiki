@@ -86,7 +86,7 @@ That can be verified by selecting the tower and invoking the Lattice Inspect too
 [[solar_plant_tutorial/02_01_01_compoundoffaces.png]]
 
 We need just one face. How do we get that face? Let's explode the compound to get every face as a separate object. Select the downgraded tower, and invoke Explode compound command. Now, you should be able to delete individual faces. Delete all but the one we need. You should get this:<br>
-[[solar_plant_tutorial/02_01_02_compoundoffaces.png]]<br>
+[[solar_plant_tutorial/02_01_02_theface.png]]<br>
 That face is still parametrically linked to the original tower. 
 
 ## 2.2. Placing a sphere at the center of mass of the face
