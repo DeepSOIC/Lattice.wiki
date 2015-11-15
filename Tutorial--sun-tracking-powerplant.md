@@ -107,7 +107,7 @@ Now, we begin to have quite a few objects in our model, so it's time to give nam
 
 # 3. Constructing incoming and outgoing light directions for each mirror
 
-## 3.1. Constructing outgoing directions
+## 3.1. Aiming at target
 
 To position a mirror, first, one has to know, where the sun is, and where the target is, from the point of view of the mirror. Let's first aim at target.
 
