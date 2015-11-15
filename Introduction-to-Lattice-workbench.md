@@ -60,4 +60,20 @@ This is merely the default marker. There is a property that allows one to choose
 So, the marker shows local coordinate system inside the placement. The transform is - moving the marker from the origin to where it is displayed. It is recommended to drop a dummy zero placement to always show the origin, because it is a global reference point for all markers.
 
 # Chaining placements, inverse placement
+
+Like translation and rotation parts of placements are just a chain of transformations, placements can be chained as well. And in that chaining, order is impotant.
+
+However, there is one interesting case, where the order doesn't matter - with inverse placements.
+
+What is an inverse placement? An inverse placement is a transformation that undoes the transformation that the original placement does. Like this:
+
+same_object = inverse_placement(placement(object))
+
+Inverse transformation of a placement is just another placement. However, inverse placement has an interesting property: it commutes with the original placement (it is a general property of any inverse transformation, btw). That is, we can apply int inverse placement fisrt, and still get no transformation in the end. That is,
+
+same_object = placement(inverse_placement(object))
+
+Here is a picture of how an inverse placement looks as a marker.
+[[inverse_placement.png]]
+
 # Applying a placement
