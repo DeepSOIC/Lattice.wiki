@@ -103,5 +103,47 @@ You may be wondering, why is the marker of that placement so tiny? Well, it's so
 So we have our placement aligned to the center of mass. All that's left to do is to place a sphere there! Go to Part workbench, and drop a sphere primitive (leave it centered at the origin). Select it, then the placement, and invoke Apply command. Done!
 [[solar_plant_tutorial/02_02_04_sphere.png]]
 
+Now, we begin to have quite a few objects in our model, so it's time to give names. Name the sphere we just placed "Apply-Sphere-Target". Name the matrix arrangement as "Apply-MirrorMatrixPositions". You can name other stuff as you like, but these names will be referred to later in the tutorial.
 
+# 3. Constructing incoming and outgoing light directions for each mirror
+
+## 3.1. Constructing outgoing directions
+
+To position a mirror, first, one has to know, where the sun is, and where the target is, from the point of view of the mirror. Let's first aim at target.
+
+Select "Apply-MirrorMatrixPositions", then "Apply-Sphere-Target", and invoke 'Project Array' command. At first, it might look like the placements disappeared. But if you look at our sphere, you will notice that the array was projected onto the surface of sphere.
+[[solar_plant_tutorial/03_01_01_onsphere.png]]
+Great, that's what the command is naturally expected to do, but not what we want. So (you should have guessed already) we need to modify properties of projection feature.
+
+Set 'Orient Mode' property to 'along gap', and 'Position Mode' to 'keep'. Now we are talking!
+[[solar_plant_tutorial/03_01_02_keep.png]]<br>
+Name the oriented matrix "Project-aimAtTarget".
+
+## 3.2. Aiming at Sun
+
+### 3.2.1 defining the Sun
+Let's put the sun sphere... no, wait! I hear you saying: the Sun is waay to far to be placed in our model. Well, of course we can put the real sized model of Sun, but I don't like the idea.
+
+Because the sun is essentially infinitely far, all the directions aiming at the Sun should be equal. So let's just define a direction of sunlight flow, and use it to derive directions at the locations of the mirrors.
+
+So, add a new custom placement. Adjust marker size, and edit its placement property. Click on the triple-dot button in Placement property editor, a nice task dialog will pop up.
+
+Raise the placement above the tower by editing its Z coordinate. Then, switch  orientation mode to Euler angles, and enter some values to yaw and pitch. A nice setup, used in my model: yaw = 120 degrees, pitch = 60.<br>
+[[solar_plant_tutorial/03_02_01_01_sunlight.png]]<br>
+Name the placement "Plm-Sunlight".
+
+### 3.2.2. Aiming the matrix at the sun
+Let's now construct a reversed placement, that points at the Sun, not away from the sun like "Plm-Sunlight" does. For that, add a new custom placement, set its orientation to be rotated 180 degrees around Z axis. Leave it at the origin. Name the new placement "Plm-XReverser".
+
+Now, populate Plm-Sunlight with the reverser placement (use Apply command). Now you should have effectively reversed Plm-Sunlight. Unhide PlmSunlight to verify. You should get this:<br>
+[[solar_plant_tutorial/03_02_02_01_pointtosun.png]]<br>
+Name it "Apply-AimAtSun".
+
+So, all that's left to do is to replace the orientations in the matrix with the one from "Apply-AimAtSun". You may have thought that another Apply is required. But since our "Apply-AimAtSun" placement contains translation component, the matrix will shift. That's unwanted, so we need to get rid of the elevation.
+
+There is no direct command to just get rig of translation, but Inverse feature can be set up to do that. So, select "Apply-AimAtSun", and invoke 'Lattice Invert' command. In properties, set 'Orient Mode' to keep, and 'Translate Mode' to 'reset'. You should get a placement at the origin, which is buried under the tower. Unhide the tower to see it.
+[[solar_plant_tutorial/03_02_02_02_buried.png]]<br>
+
+Now, populate the matrix (which is hidden - dig out the matrix that has no orientations) with the placement we just made. You should get this (if you hide "Project-aimAtTarget"):
+[[solar_plant_tutorial/03_02_02_03_oriented.png]]<br>
 
