@@ -150,6 +150,7 @@ Name this array "Apply-MatrixAimAtSun"
 
 # 4. Constructing mirror directions.
 We had constructed two matrices: one pointing to the Sun, and one point to the target on top of the tower. Now we are going to combine these two matrices to obtain mirror orientations.
+[[solar_plant_tutorial/04_01_aimedmess.png]]
 
 Given incoming and reflected directions, what is the direction of the mirror? The mirror's normal should bisect the angle formed by the rays, as dictated by law of reflection. There is no direct command to do that in Lattice workbench (although placement averaging mode of Compose feature is rather close to what we are after...).
 
@@ -170,7 +171,7 @@ At this point, you should have got this:
 When creating Project feature, Lattice will throw an error at your face. This is because selected combination (array and a set of vertices) can't be used with the default projection mode. Don't be scared, and hit 'Continue'. As you switch 'Orient Mode' to 'along gap', you'll get some result.
 
 You should have got this:<br>
-[[solar_plant_tutorial/04_02_mirrororients.png]]<br>
+[[solar_plant_tutorial/04_03_mirrororients.png]]<br>
 This is our final array to be populated with the actual mirrors.
 
 # 5. Finishing steps.
