@@ -164,8 +164,11 @@ I will not bore you with each and every step, let's go forward a bit quicker.<br
 6. Make Part Vertex a the origin<br>
 7. Populate the array made at step 5 with the Vertex. We have constructed centers of masses of rays.<br>
 At this point, you should have got this:
-[[solar_plant_tutorial/04_01_oriented.png]]<br>
-8. Dig out the un-oriented matrix "Apply-MirrorMatrixPositions", and aim the placement with Project feature at the centers of masses of V-shapes, just like was done in section '3.2.2. Aiming the matrix at the sun'.<br>
+[[solar_plant_tutorial/04_02_centersofmasses.png]]<br>
+8. Dig out the un-oriented matrix "Apply-MirrorMatrixPositions", and aim the placement with Project feature at the centers of masses of V-shapes, just like was done in section '3.2.2. Aiming the matrix at the sun'.
+
+When creating Project feature, Lattice will throw an error at your face. This is because selected combination (array and a set of vertices) can't be used with the default projection mode. Don't be scared, and hit 'Continue'. As you switch 'Orient Mode' to 'along gap', you'll get some result.
+
 You should have got this:<br>
 [[solar_plant_tutorial/04_02_mirrororients.png]]<br>
 This is our final array to be populated with the actual mirrors.
