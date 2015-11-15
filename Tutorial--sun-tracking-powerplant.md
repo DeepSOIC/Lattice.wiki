@@ -78,7 +78,7 @@ The general idea is to extract the frame face, put a placement at its center of 
 ## 2.1. Extract a frame face
 The easiest way to extract that face is to use Draft Facebinder. But it's a Lattice tutorial, so we'll use the Lattice way of doing it.
 
-First, select the tower and Downgrade it to Daces (not Draft Downgrade, but Lattice Downgrade - the parametric one). 
+First, select the tower and Downgrade it to Faces (not Draft Downgrade, but Lattice Downgrade - the parametric one). 
 
 It may look like nothing has changed - the tower looks exactly as it did before, and is still in one piece. However, its internal structure has changed - the tower used to be a single solid, and now it is a compound of disconnected faces (still packed into one object). 
 
@@ -90,14 +90,14 @@ We need just one face. How do we get that face? Let's explode the compound to ge
 That face is still parametrically linked to the original tower. 
 
 ## 2.2. Placing a sphere at the center of mass of the face
-Now, let's put a placement at the center of mass of the face. Select the face, and invoke Single Placement: linked to shape command. You should notice a tiny marker dropped onto the ground, just where the origin.
+Now, let's put a placement at the center of mass of the face. Select the face, and invoke 'Single Placement: linked to shape' command. You should notice a tiny marker dropped onto the ground, just where the global origin is.
 [[solar_plant_tutorial/02_02_01_onground.png]]<br>
-But that's not what we want. That placement is linked to Placement property of the face, which is zero. If you try moving the face by editing its placement, you should observe the marker move as well. We want the placement to be translated to face's center of mass.
+But that's not what we want. That placement is linked to Placement property of the face, which is zero. If you try moving the face by editing its placement, you should observe the marker move as well. What we want is a placement aligned to face's center of mass.
 
 To align the placement to the center of mass, in placement's properties, change 'Translate Mode' property to 'child.CenterOfMass'. The placement should now follow the center of mass of the face. Easy!
 [[solar_plant_tutorial/02_02_02_oncenter.png]]
 
-You may be wondering, why is the marker of that placement so tiny? Well, it's sort of a bug. Size of markers is usually determined by the size of the array, but for single placements, the size defaults to 1 mm. You can change marker size by editing 'Marker size' property. A value of 10 mm was good for my model.
+You may be wondering, why is the marker of that placement so tiny? Well, it's sort of a bug. Size of markers is usually determined automagically from the size of the array. But for single placements, the size defaults to 1 mm. You can change marker size by editing 'Marker size' property. A value of 10 mm was good for my model.
 [[solar_plant_tutorial/02_02_03_enlargemarker.png]]
 
 So we have our placement aligned to the center of mass. All that's left to do is to place a sphere there! Go to Part workbench, and drop a sphere primitive (leave it centered at the origin). Select it, then the placement, and invoke Apply command. Done!
