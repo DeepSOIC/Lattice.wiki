@@ -77,3 +77,15 @@ Here is a picture of how an inverse placement looks as a marker.
 [[inverse_placement.png]]
 
 # Applying a placement
+
+Consider we've created a placement in FreeCAD. Now what? How does one use that placement to drive a placement of an object? Lattice workbench has two tools to apply placements: Lattice Apply, and Lattice Compose. 
+
+The first one, Lattice Apply, makes a copy (clone) of the object to be placed, transformed by the placement. Another way to say that, the placement is populated with the object. If an array of placements is supplied, each of the placements is populated with a copy of the object, thansformed by the placement. The original object is hidden, which is a typical way many features of FreeCAD work.
+
+The second one, Compose, is a bit smarter. It expects a compound to populate placements. It takes children of the compound, and populates the array with different children: child1 goes to placement1, child2 to placement2, and so on. This way, we can bend shapestrings to follow curved paths, for example.
+
+Unfortunately, due to the way FreeCAD is organized, a placement cannot be forced to an existing object, unless that object supports it. One type of such objects is Sketch. 
+
+Sketches can be attached to faces, in particular, to faces of placement markers. I highly recommend to rip a single placement off an array with ArrayFilter before attaching a sketch to it. If you don't, sketch origin will be a projection of array's overall placement base, which is usually the origin. If you do, sketch placement will fully match the placement represented by the marker.
+
+Because Apply and Compose copy only the Shape of Part::Feature-derived objects, they are useless with a multitude of FreeCAD objects that don't have a shape, or a shape isn't everything about it. Meshes, labels, dimensions fall into these, unsupported sorts of objects.
