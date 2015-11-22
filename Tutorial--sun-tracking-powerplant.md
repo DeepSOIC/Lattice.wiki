@@ -166,7 +166,7 @@ I will not bore you with each and every step, let's go forward a bit quicker.<br
 3. Populate matrix aimed at the Sun ("Apply-MatrixAimAtSun") with the line.<br>
 4. Part Fuse the two arrays of lines, to connect the V-shapes that were just formed.<br>
 5. Create a lattice array from the fusion. Use ArrayFromShape command. Modify 'Translate Mode' property to 'child.centerOfMass'.<br>
-6. Make Part Vertex a the origin<br>
+6. Make Part Vertex at the origin<br>
 7. Populate the array made at step 5 with the Vertex. We have constructed centers of masses of rays.<br>
 At this point, you should have got this:
 [[solar_plant_tutorial/04_02_centersofmasses.png]]<br>
