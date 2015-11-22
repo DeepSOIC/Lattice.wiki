@@ -145,7 +145,7 @@ Name it "Apply-AimAtSun".
 
 So, all that's left to do is to replace the orientations in the matrix with the one from "Apply-AimAtSun". You may have thought that another Apply is required. But since our "Apply-AimAtSun" placement contains translation component, the matrix will shift. That's unwanted, so we need to get rid of the elevation.
 
-There is no direct command to just get rig of translation, but Inverse feature can be set up to do that. So, select "Apply-AimAtSun", and invoke 'Lattice Invert' command. In properties, set 'Orient Mode' to keep, and 'Translate Mode' to 'reset'. You should get a placement at the origin, which is buried under the tower. Unhide the tower to see it.
+There is no direct command to just get rid of translation, but Inverse feature can be set up to do that. So, select "Apply-AimAtSun", and invoke 'Lattice Invert' command. In properties, set 'Orient Mode' to 'keep', and 'Translate Mode' to 'reset'. You should get a placement at the origin, which is buried under the tower. Hide the tower to see it.
 [[solar_plant_tutorial/03_02_02_02_buried.png]]<br>
 
 Now, populate the matrix (which is hidden - dig out the matrix that has no orientations) with the placement we just made. You should get this (if you hide "Project-aimAtTarget"):
