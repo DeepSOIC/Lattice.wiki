@@ -3,7 +3,7 @@ Welcome to the Lattice Workbench wiki!
 # What is Lattice workbench
 Lattice Workbench is a plug-in module for FreeCAD.
 
-The workbench purpose is working with placements and arrays of placements. It is a sort of assembly workbench, but with emphasis on arrays. There are no constraints and relations, there are just arrays of placements that can be generated, combined, transformed, superimposed and applied. 
+The workbench purpose is working with placements and arrays of placements. It is a sort of assembly workbench, but with emphasis on arrays. There are no constraints and relations, there are just arrays of placements that can be generated, combined, transformed, superimposed and populated with shapes. 
 
 Ever wondered how to create a protractor with FreeCAD? That's the aim of the workbench (including tick labeling). Also, exploded assemblies can be made with the workbench.
 
@@ -29,13 +29,16 @@ Let's have a glance over the most important capabilities that the workbench adds
 # Download/install
 repository: https://github.com/DeepSOIC/Lattice
 
-Installation: download zip, unpack the contents into a "Lattice" folder created in \Path\to\FreeCAD\Mod, restart FreeCAD
+Installation: download zip, unpack the contents into a "Lattice" folder created in \Path\to\FreeCAD\Mod, restart FreeCAD. Lattice workbench was also packaged to Launchpad in the Ubuntu FreeCAD Community PPA. 
 
 Lattice WB requires FreeCAD no less than v0.16.5155 (only available as development snapshots at the moment of writing). In earlier FreeCADs, dropdown toolbar buttons are not going to work, making many useful commands unavailable (and possibly, total inability to load the workbench). That may be fixed at some point in future.
 
 The workbench is OS independent, it should work on any system FreeCAD can be run on. If you find that it doesn't - that is a bug. Please make an issue.
 
+# License
+Lattice workbench is licenced under LGPL V2, just like FreeCAD. For more info, see copying.lib file in the repository.
+
 # Status
-While the workbench is already quite powerful, it is in early development: I make breaking changes quite often. So please, use with caution.
+This version of the workbench is released as v1.0. So, no breaking changes will be made to it, and no new features will be added. Only bugfixes will be made. 
 
-
+The development continues in another repository, Lattice2. https://github.com/DeepSOIC/Lattice2
