@@ -1,3 +1,12 @@
+# Lattice is deprecated
+
+Please use [Lattice2](https://github.com/DeepSOIC/Lattice2/wiki) workbench instead. Original Lattice is here only for backward compatibility.
+
+This is an old tutorial. It can work in Lattice2, but a few things were renamed, so you may have trouble finding them.
+
+***
+
+
 [[solar_plant_tutorial/goal.png]]
 
 This tutorial covers a large number of lattice workbench tools. After going through the tutorial, you should learn, how to generate 2d arrays using 1d arrays, how to align a placement to a center of a face, how to populate arrays with shapes, how to use projection tool, and how to undo translational part of a placement.
