@@ -1,3 +1,9 @@
+# Lattice is deprecated
+Please use [Lattice2](https://github.com/DeepSOIC/Lattice2/wiki) workbench instead. Original Lattice is here only for backward compatibility.
+
+
+***
+
 Welcome to the Lattice Workbench wiki!
 
 # What is Lattice workbench
